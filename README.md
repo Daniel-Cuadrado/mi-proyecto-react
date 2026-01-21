@@ -1,16 +1,51 @@
-# React + Vite
+# Proyecto React - Sesión 1: Routing y Estructura
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto es una aplicación **Single Page Application (SPA)** desarrollada con React y Vite. Corresponde a la primera sesión práctica donde se establecen los cimientos de la navegación y la arquitectura de carpetas.
 
-Currently, two official plugins are available:
+## 🚀 Cómo iniciar el proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Sigue estos pasos para ejecutar la aplicación en tu entorno local:
 
-## React Compiler
+1.  **Instalar dependencias:**
+    Asegúrate de estar en la carpeta `react-app` y ejecuta:
+    ```bash
+    npm install
+    ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2.  **Iniciar el servidor de desarrollo:**
+    ```bash
+    npm run dev
+    ```
+    Esto abrirá la aplicación en `http://localhost:5173/` (o el puerto que indique la consola).
 
-## Expanding the ESLint configuration
+## 📂 Estructura del Proyecto y Descripción de Archivos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+A continuación se explica la función de las carpetas y archivos principales creados en esta sesión:
+
+### Raíz
+*   **`package.json`**: Contiene la información del proyecto y las dependencias instaladas (React, React Router DOM, Axios).
+*   **`vite.config.js`**: Archivo de configuración básica de Vite para procesar React.
+*   **`index.html`**: Punto de entrada HTML. Aquí vive el `div` con id root donde se monta React.
+
+### Carpeta `src/`
+Es donde reside todo el código fuente de la aplicación.
+
+*   **`main.jsx`**: Punto de entrada de JavaScript. Importa `App.jsx` y lo "renderiza" dentro del HTML.
+*   **`App.jsx`**: Componente principal.
+    *   Contiene el **`BrowserRouter`** para habilitar el enrutamiento.
+    *   Define el menú de navegación (`<nav>`) usando `<Link>` para evitar recargas de página.
+    *   Define las **Rutas** (`<Routes>`) que mapean URLs a componentes (ej. `/` -> `Home`).
+
+### Carpetas de Organización (`src/`)
+*   **`pages/`**: Contiene los componentes que actúan como páginas completas.
+    *   `Home.jsx`: Página de inicio.
+    *   `Login.jsx`: Pantalla de inicio de sesión.
+*   **`services/`**: (`api.js`) Destinada a contener la lógica de conexión con APIs externas (Axios). Actualmente preparada como placeholder.
+*   **`router/`**: (`index.js`) Carpeta para configuraciones avanzadas de rutas en futuras sesiones.
+*   **`store/`**: (`store.js`) Carpeta reservada para la gestión del estado global (Context API o similar) en futuras sesiones.
+
+## 🎯 Objetivos cumplidos (Sesión 1)
+*   ✅ Creación del proyecto con Vite.
+*   ✅ Instalación de `react-router-dom` y `axios`.
+*   ✅ Arquitectura de carpetas escalable.
+*   ✅ Configuración de Router básico y navegación SPA.
